@@ -1,0 +1,18 @@
+LOCAL_PATH := $(call my-dir)
+
+include $(CLEAR_VARS)
+LOCAL_SRC_FILES := ril_shim.cpp
+LOCAL_SHARED_LIBRARIES := libbinder
+LOCAL_MODULE := librilshim
+LOCAL_MODULE_TAGS := optional
+LOCAL_MODULE_CLASS := SHARED_LIBRARIES
+LOCAL_MULTILIB := 32
+include $(BUILD_SHARED_LIBRARY)
+
+include $(CLEAR_VARS)
+LOCAL_SRC_FILES := ril_dlopen_test.c
+LOCAL_SHARED_LIBRARIES := libdl
+LOCAL_MODULE := ril_dlopen_test
+LOCAL_MODULE_TAGS := optional
+LOCAL_MULTILIB := 32
+include $(BUILD_EXECUTABLE)

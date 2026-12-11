@@ -1,0 +1,9 @@
+# REQO v43: Kernel 3.10.65 debugfs tracing_on write
+allow init debugfs:file { open write };
+
+# REQO v43: allow LD_SHIM_LIBS (librilshim.so) for rild in Enforcing
+allow init rild:process noatsecure;
+
+# REQO v52: Allow init (swapon_all) on sharkls-common zram_block_device
+allow init zram_block_device:blk_file rw_file_perms;
+allow init sysfs_zram:file w_file_perms;

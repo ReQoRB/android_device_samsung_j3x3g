@@ -1,0 +1,7 @@
+# REQO v43/v44: Kernel 3.10.65 lacks path-based genfscon on debugfs; silence harmless atrace denials
+dontaudit audioserver debugfs:file { getattr open write };
+dontaudit bootanim debugfs:file { getattr open write };
+dontaudit cameraserver debugfs:file { getattr open write };
+dontaudit dex2oat debugfs:file { getattr open write };
+dontaudit zygote debugfs:file { getattr open write };
+dontaudit bluetooth debugfs:file { getattr open read };

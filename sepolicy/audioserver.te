@@ -1,0 +1,6 @@
+# REQO v44/v45: SPRD 3G VBC voice/VoIP pipes (/dev/spipe_w6, /dev/spipe_w4), I2S/pin_switch & @Multiclient AT bridge
+allow audioserver spipe_device:chr_file { read write open ioctl getattr };
+allow audioserver proc:file { read write open getattr };
+allow audioserver rild:unix_stream_socket connectto;
+allow audioserver media_data_file:dir create_dir_perms;
+allow audioserver media_data_file:file create_file_perms;

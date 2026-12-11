@@ -1,0 +1,28 @@
+# REQO v44: SPRD 3G data bringup/teardown helper (/system/bin/ext_data.sh)
+type ext_data, domain;
+type ext_data_exec, exec_type, file_type;
+
+init_daemon_domain(ext_data)
+
+# Shell & tools invoked by ext_data.sh (sh, getprop, setprop, ip, iptables, ip6tables)
+allow ext_data shell_exec:file rx_file_perms;
+allow ext_data toolbox_exec:file rx_file_perms;
+allow ext_data system_file:file rx_file_perms;
+
+# Network interface & iptables/ip6tables operations
+allow ext_data self:capability { net_admin net_raw dac_override };
+allow ext_data self:netlink_route_socket { create_socket_perms nlmsg_read nlmsg_write };
+allow ext_data self:udp_socket create_socket_perms;
+allow ext_data self:rawip_socket create_socket_perms;
+allow ext_data self:unix_dgram_socket create_socket_perms;
+allow ext_data self:unix_stream_socket create_socket_perms;
+allow ext_data proc_net:dir r_dir_perms;
+allow ext_data proc_net:file rw_file_perms;
+allow ext_data proc:file r_file_perms;
+allow ext_data kernel:system module_request;
+
+# Property handshakes with phoneserver/rild (sys.ifconfig.*, sys.data.*, ril.gsps.*)
+set_prop(ext_data, system_prop)
+set_prop(ext_data, radio_prop)
+allow ext_data sysfs:dir r_dir_perms;
+allow ext_data sysfs:file r_file_perms;

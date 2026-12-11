@@ -1,5 +1,6 @@
 /*
    Copyright (c) 2013, The Linux Foundation. All rights reserved.
+   Copyright (c) 2026, ReQo (SM-J320H / j3x3g)
    Redistribution and use in source and binary forms, with or without
    modification, are permitted provided that the following conditions are
    met:
@@ -26,6 +27,7 @@
  */
 
 #include <stdlib.h>
+#include <string.h>
 
 #include "vendor_init.h"
 #include "property_service.h"
@@ -37,6 +39,7 @@
 
 static void import_kernel_hwrev(const std::string& key, const std::string& value, bool for_emulator)
 {
+    (void)for_emulator;
     if (key.empty()) return;
 
     if (key == "hw_revision") {
@@ -65,12 +68,10 @@ void vendor_load_properties()
     std::string revision = property_get("ro.revision");
     if (revision.empty())
         property_set("ro.revision", "0");
-    
-    char* simslot_count_path = (char *)"/proc/simslot_count";
-    // Create a two byte array, so we can use it as a string
+
+    const char* simslot_count_path = "/proc/simslot_count";
     char simslot_count[2] = "\0";
-    
-    // Open the file as read-only
+
     FILE* file = fopen(simslot_count_path, "r");
     if (file != NULL) {
         simslot_count[0] = fgetc(file);
@@ -84,31 +85,14 @@ void vendor_load_properties()
         fclose(file);
     }
 
-    std::string bootloader = property_get("ro.bootloader");
-    if (strstr(bootloader.c_str(), "J320H") == NULL) {
-        if (strstr(bootloader.c_str(), "J320H")) {
-            /* SM-J320H */
-            property_override("ro.product.model", "SM-J320H");
-            property_override("ro.product.name", "j3x3gdx");
-            property_override("ro.build.description", 
-                "j3x3gdx-user 5.1.1 LMY47V J320HXXS0AQL1 release-keys");
-            property_override("ro.build.fingerprint", 
-                "samsung/j3x3gdx/j3x3g:5.1.1/LMY47V/J320HXXS0AQL1:user/release-keys");
-            property_override("ro.bootimage.build.fingerprint", 
-                "samsung/j3x3gdx/j3x3g:5.1.1/LMY47V/J320HXXS0AQL1:user/release-keys");
-        } else {
-            /* SM-J320H */
-            property_override("ro.product.model", "SM-J320H");
-            property_override("ro.product.name", "j3x3gub");
-            property_override("ro.build.description", 
-                "j3x3gub-user 5.1.1 LMY47V J320HVJU0ARH1 release-keys");
-            property_override("ro.build.fingerprint", 
-                "samsung/j3x3gub/j3x3g:5.1.1/LMY47V/J320HVJU0ARH1:user/release-keys");
-            property_override("ro.bootimage.build.fingerprint", 
-                "samsung/j3x3gub/j3x3g:5.1.1/LMY47V/J320HVJU0ARH1:user/release-keys");
-        }
-    }
+    /* Enforce clean SM-J320H / j3x3g identity (no j3x3gdx / j3x3gub pollution) */
+    property_override("ro.product.model", "SM-J320H");
+    property_override("ro.product.device", "j3x3g");
+    property_override("ro.product.name", "j3x3g");
+    property_override("ro.build.product", "j3x3g");
 
+    std::string bootloader = property_get("ro.bootloader");
     std::string device = property_get("ro.product.device");
-    INFO("Found bootloader id %s setting build properties for %s device\n", bootloader.c_str(), device.c_str());
+    INFO("Found bootloader id %s setting build properties for %s device\n",
+         bootloader.c_str(), device.c_str());
 }

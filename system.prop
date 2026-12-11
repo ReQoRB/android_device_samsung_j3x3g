@@ -1,4 +1,129 @@
+# Samsung Galaxy J3 (2016) SM-J320H (j3x3g) - SC8830 3G WCDMA system.prop (REQO v44)
 
-# Auto-ported 3G SC8830 RIL & Dual-SIM (DSDS)
+# Hardware / SoC / Display
+ro.chipname=SC8830
+ro.product.hardware=SCX35_J3_3G_V1.0.0
+ro.product.modem.mode=GSM,EDGE,WCDMA
+ro.product.partitionpath=/dev/block/platform/sdio_emmc/by-name/
+ro.product_ship=true
+ro.build.official.release=false
+ro.lcd_min_brightness=0
+ro.lcd_brightness=162
+ro.sf.lcd_density=320
+ro.sf.lcd_width=62
+ro.sf.lcd_height=111
+ro.opengles.version=131072
+debug.hwui.render_dirty_regions=false
+ro.egl.destroy_after_detach=true
+ro.astcenc.astcsupport=0
+ro.mct.compressiontype=ETC1
+qemu.hw.mainkeys=1
+ro.build.aapt.config.prefer=xhdpi
+
+# 3G WCDMA Dual-SIM Modem (SC8830 / cpw)
 persist.radio.multisim.config=dsds
+persist.msms.phone_default=0
+persist.radio.ssda.testmode=255
+persist.radio.ssda.testmode1=10
+persist.radio.sib16_support=0
+persist.support.oplpnn=true
+persist.support.cphsfirst=false
+persist.modem.w.enable=1
+persist.modem.w.nvp=w
+persist.modem.t.enable=0
+persist.modem.tl.enable=0
+persist.modem.lf.enable=0
+persist.modem.l.enable=0
+ro.modem.external.enable=0
+ro.modem.w.dev=/proc/cpw/
+ro.modem.w.tty=/dev/stty_w
+ro.modem.w.eth=rmnet
+ro.modem.w.snd=1
+ro.modem.w.diag=/dev/sdiag_w
+ro.modem.w.log=/dev/slog_w
+ro.modem.w.loop=/dev/spipe_w0
+ro.modem.w.nv=/dev/spipe_w1
+ro.modem.w.assert=/dev/spipe_w2
+ro.modem.w.vbc=/dev/spipe_w6
+ro.modem.w.id=0
+ro.modem.w.fixnv_size=0x40000
+ro.modem.w.runnv_size=0x60000
+ro.modem.w.count=2
+ro.ril.ecclist=112,911,#911,*911
+ro.ril.hsxpa=1
+ro.ril.gprsclass=10
 ro.telephony.default_network=0
+ro.telephony.ril_class=J3x3gRIL
+rild.libpath=/system/lib/libreference-ril_sp.so
+rild.libpath2=/system/lib/libreference-ril_sp.so
+persist.sys.support.vt=false
+ro.com.android.mobiledata=false
+
+# WCN (SC2331 Wi-Fi / Bluetooth / FM) & GPS
+ro.modem.wcn.enable=1
+ro.modem.wcn.dev=/dev/cpwcn
+ro.modem.wcn.tty=/dev/stty_wcn
+ro.modem.wcn.diag=/dev/slog_wcn
+ro.modem.wcn.assert=/dev/spipe_wcn2
+ro.modem.wcn.id=1
+ro.modem.wcn.count=1
+persist.ini.connectivity.prodnv=0
+conn.connectivity_change_delay=0
+persist.service.agps.network=3g
+
+# Camera / Media / DRM
+camera.disable_zsl_mode=1
+drm.service.enabled=true
+
+# Memory / Storage / USB / System
+ro.config.ksm.support=false
+ro.config.zram.support=true
+ro.board_ram_size=high
+ro.config.low_ram=false
+lmk.autocalc=false
+ro.config.dha_cached_max=8
+ro.config.dha_empty_max=24
+ro.config.dha_empty_init=24
+ro.config.mdha_ssr_enable=true
+ro.config.dha_lmk_scale=1.23
+ro.storage.flash_type=2
+persist.storage.type=2
+sys.tempsd.enable=0
+sys.internal.emulated=1
+persist.sys.usb.config=mtp
+persist.ttydev=ttyVUART0
+persist.sys.modem.diag=,gser
+sys.usb.gser.count=8
+persist.sys.thermal.enable=1
+persist.sys.sprd.modemreset=1
+persist.sys.sprd.wcnreset=1
+persist.sys.engpc.disable=0
+ro.frp.pst=/dev/block/persistent
+ro.adb.qemud=1
+ro.setupwizard.mode=OPTIONAL
+ro.com.google.gmsversion=7.1_r4
+
+# REQO v52: Performance tuning (Non-Go: ro.config.low_ram=false preserved)
+# 720p (320 dpi, Mali-400 MP2) HWUI caches
+ro.hwui.texture_cache_size=48
+ro.hwui.layer_cache_size=32
+ro.hwui.r_buffer_cache_size=4
+ro.hwui.path_cache_size=16
+ro.hwui.gradient_cache_size=1
+ro.hwui.drop_shadow_cache_size=4
+ro.hwui.texture_cache_flushrate=0.4
+ro.hwui.text_small_cache_width=1024
+ro.hwui.text_small_cache_height=1024
+ro.hwui.text_large_cache_width=2048
+ro.hwui.text_large_cache_height=1024
+# ART / Multitasking / UI smoothness
+dalvik.vm.dex2oat-threads=4
+dalvik.vm.boot-dex2oat-threads=4
+pm.dexopt.install=speed-profile
+ro.sys.fw.bg_apps_limit=24
+persist.sys.scrollingcache=3
+
+# Maintainer / Locale / Build tag
+ro.lineage.maintainer=ReQo
+persist.sys.timezone=Europe/Istanbul
+ro.reqo.boot_ver=v54

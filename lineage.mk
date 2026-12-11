@@ -1,4 +1,6 @@
 # Copyright (C) 2016 The CyanogenMod Project
+# Copyright (C) 2017 The LineageOS Project
+# Copyright (C) 2026 ReQo (SM-J320H / j3x3g)
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -32,7 +34,7 @@ PRODUCT_MANUFACTURER := samsung
 PRODUCT_GMS_CLIENTID_BASE := android-samsung
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
-    PRODUCT_NAME=j3x3gjt \
-    PRIVATE_BUILD_DESC="j3x3gjt-user 5.1.1 LMY47V J320FXXU0AQL2 release-keys"
+    PRODUCT_NAME=j3x3g \
+    PRIVATE_BUILD_DESC="j3x3g-user 5.1.1 LMY47V J320HXXU0ARB1 release-keys"
 
-BUILD_FINGERPRINT := samsung/j3x3gjt/j3x3g:5.1.1/LMY47V/J320FXXU0AQL2:user/release-keys
+BUILD_FINGERPRINT := samsung/j3x3g/j3x3g:5.1.1/LMY47V/J320HXXU0ARB1:user/release-keys

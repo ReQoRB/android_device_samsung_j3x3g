@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- REQO v43: Default to 24-hour clock format on clean install -->
+    <string name="def_time_format" translatable="false">24</string>
+</resources>

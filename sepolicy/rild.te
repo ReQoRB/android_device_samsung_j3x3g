@@ -1,0 +1,7 @@
+# REQO v43/v44/v45: SPRD 3G WCDMA phoneserver + ext_*.sh helper scripts
+allow rild self:capability dac_override;
+allow rild toolbox_exec:file { getattr open read execute execute_no_trans };
+
+# Silence harmless storage & factory sellout probes from stock rild
+dontaudit rild storage_file:dir search;
+dontaudit rild imei_efs_file:file write;

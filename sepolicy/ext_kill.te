@@ -1,0 +1,12 @@
+# REQO v44: SPRD 3G modem assert recovery helper (/system/bin/ext_kill.sh)
+type ext_kill, domain;
+type ext_kill_exec, exec_type, file_type;
+
+init_daemon_domain(ext_kill)
+
+allow ext_kill shell_exec:file rx_file_perms;
+allow ext_kill toolbox_exec:file rx_file_perms;
+allow ext_kill self:capability kill;
+allow ext_kill radio:process signal;
+
+set_prop(ext_kill, radio_prop)

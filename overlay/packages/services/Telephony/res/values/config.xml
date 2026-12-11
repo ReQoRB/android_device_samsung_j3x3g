@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- SM-J320H (j3x3g) is a 3G WCDMA device; override sharkls-common LTE toggle -->
+    <bool name="config_enabled_lte" translatable="false">false</bool>
+</resources>

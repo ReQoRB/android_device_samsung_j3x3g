@@ -1,0 +1,6 @@
+# REQO v43: SPRD camera HAL sensor.file access (including clean-wipe creation)
+allow cameraserver media_data_file:dir { search write add_name remove_name };
+allow cameraserver media_data_file:file { create getattr open read write unlink setattr };
+
+# Optional SPRD factory/tuning TCP socket (blocked by AOSP neverallow; non-fatal)
+dontaudit cameraserver self:tcp_socket create;

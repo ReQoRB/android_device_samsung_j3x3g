@@ -1,0 +1,10 @@
+# Android fstab file for SM-J320H (j3x3g / sc8830)
+/dev/block/platform/sdio_emmc/by-name/SYSTEM      /system       ext4 ro,errors=panic                                                                wait
+/dev/block/platform/sdio_emmc/by-name/userdata    /data         ext4 nosuid,nodev,noatime,noauto_da_alloc,discard,journal_async_commit,errors=panic wait,check,formattable
+/dev/block/platform/sdio_emmc/by-name/CACHE       /cache        ext4 nosuid,nodev,noatime,noauto_da_alloc,discard,journal_async_commit,errors=panic wait,check,formattable
+/dev/block/platform/sdio_emmc/by-name/efs         /efs          ext4 nosuid,nodev,noatime,noauto_da_alloc,discard,journal_async_commit,errors=panic wait,check
+/dev/block/platform/sdio_emmc/by-name/prodnv      /productinfo  ext4 nosuid,nodev,noatime,noauto_da_alloc,discard,journal_async_commit,errors=panic wait,check
+/devices/sdio_sd/mmc_host/mmc1*                   auto          auto default                                                                        voldmanaged=extSdCard:auto,encryptable=userdata
+/devices/20200000.usb/usb*sda                     auto          auto default                                                                        voldmanaged=UsbDriveA:auto
+/devices/20200000.usb/usb*sdb                     auto          auto default                                                                        voldmanaged=UsbDriveB:auto
+/dev/block/zram0                                  none          swap defaults                                                                          zramsize=536870912,zramstreams=4
