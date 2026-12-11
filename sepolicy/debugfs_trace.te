@@ -1,4 +1,4 @@
-# REQO v43/v44: Kernel 3.10.65 lacks path-based genfscon on debugfs; silence harmless atrace denials
+# Silence harmless atrace debugfs denials on Linux 3.10.65
 dontaudit audioserver debugfs:file { getattr open write };
 dontaudit bootanim debugfs:file { getattr open write };
 dontaudit cameraserver debugfs:file { getattr open write };

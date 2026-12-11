@@ -37,8 +37,7 @@ PRODUCT_PACKAGES += \
 
 # Maintainer & RIL default properties
 
-ADDITIONAL_DEFAULT_PROPERTIES += \
-    ro.reqo.boot_ver=v54 \
+ADDITIONAL_DEFAULT_PROPERTIES +=
     ro.adb.secure=1 \
     ro.secure=1 \
     rild.libpath=/system/lib/libreference-ril_sp.so \

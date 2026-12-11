@@ -1,0 +1,2 @@
+# Allow hostapd to reply to netd SoftapController control sockets
+allow hostapd netd:unix_dgram_socket { read write sendto };

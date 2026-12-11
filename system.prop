@@ -1,4 +1,4 @@
-# Samsung Galaxy J3 (2016) SM-J320H (j3x3g) - SC8830 3G WCDMA system.prop (REQO v44)
+# Samsung Galaxy J3 (2016) SM-J320H (j3x3g) - SC8830 3G WCDMA properties
 
 # Hardware / SoC / Display
 ro.chipname=SC8830
@@ -103,7 +103,7 @@ ro.adb.qemud=1
 ro.setupwizard.mode=OPTIONAL
 ro.com.google.gmsversion=7.1_r4
 
-# REQO v52: Performance tuning (Non-Go: ro.config.low_ram=false preserved)
+# Performance and memory tuning
 # 720p (320 dpi, Mali-400 MP2) HWUI caches
 ro.hwui.texture_cache_size=48
 ro.hwui.layer_cache_size=32
@@ -126,4 +126,3 @@ persist.sys.scrollingcache=3
 # Maintainer / Locale / Build tag
 ro.lineage.maintainer=ReQo
 persist.sys.timezone=Europe/Istanbul
-ro.reqo.boot_ver=v54

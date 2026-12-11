@@ -1,2 +1,2 @@
-# REQO v52: Allow toolbox (mkswap) on sharkls-common zram_block_device
+# Allow toolbox mkswap on zram_block_device
 allow toolbox zram_block_device:blk_file rw_file_perms;

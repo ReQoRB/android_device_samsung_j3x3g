@@ -1,2 +1,2 @@
-# REQO v53: Silence Chromium/Brave sandbox setattr audit spam (strictly denied, neverallow-safe)
+# Silence sandbox setattr audit logs (neverallow-safe)
 dontaudit isolated_app app_data_file:file setattr;

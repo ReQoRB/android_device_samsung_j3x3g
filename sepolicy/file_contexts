@@ -1,3 +1,3 @@
-# REQO v44: SPRD 3G helper scripts
+# SPRD 3G helper scripts
 /system/bin/ext_data.sh     u:object_r:ext_data_exec:s0
 /system/bin/ext_kill.sh     u:object_r:ext_kill_exec:s0

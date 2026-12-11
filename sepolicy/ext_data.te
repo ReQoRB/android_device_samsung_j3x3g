@@ -1,4 +1,4 @@
-# REQO v44: SPRD 3G data bringup/teardown helper (/system/bin/ext_data.sh)
+# Policy for SPRD 3G data bringup/teardown helper (/system/bin/ext_data.sh)
 type ext_data, domain;
 type ext_data_exec, exec_type, file_type;
 

@@ -1,4 +1,4 @@
-# REQO v43/v44/v45: SPRD 3G WCDMA phoneserver + ext_*.sh helper scripts
+# Allow SPRD 3G WCDMA phoneserver and ext_*.sh helper scripts
 allow rild self:capability dac_override;
 allow rild toolbox_exec:file { getattr open read execute execute_no_trans };
 

@@ -71,7 +71,7 @@ on early-boot
 
 on boot
 
-# --- REQO v39: Stock LCD/backlight/mdnie/sensor & CPW procfs permissions ---
+# Stock LCD, backlight, mDNIe, sensor, and CPW procfs permissions
 #LCD
 	chown system system /sys/class/backlight/panel/brightness
 	chmod 0664 /sys/class/backlight/panel/brightness
@@ -152,12 +152,10 @@ on boot
     chown system root /proc/cpw/dsp
     chown system root /proc/cpw/fixnv
     chown system root /proc/cpw/runnv
-# --- END REQO v39 ---
-# --- REQO v40: Camera fb0 symlink & flash/media permissions ---
+# Camera fb0 symlink and flash/media permissions
     symlink /dev/graphics/fb0 /dev/fb0
     chown system radio /sys/class/camera/flash/rear_flash
     chmod 0664 /sys/class/camera/flash/rear_flash
-# --- END REQO v40 boot ---
 
 
     chown root system /sys/module/pomemr/parameters/freepage_order
@@ -281,7 +279,7 @@ on boot
 
 on post-fs-data
 
-    # REQO v40: cameraserver (gid audio) access to /data/misc/media/sensor.file
+    # Allow cameraserver (gid audio) access to /data/misc/media/sensor.file
     mkdir /data/misc/media 0775 media audio
     chown media audio /data/misc/media
     chmod 0775 /data/misc/media
@@ -380,7 +378,7 @@ on property:persist.sys.cmdservice.enable=disable
     stop  cmd_services
 
 on property:sys.boot_completed=1
-    # REQO v52: Non-Go full performance tuning (eMMC + Interactive + Hotplug + VM/ZRAM)
+    # Performance and memory tuning (eMMC, interactive governor, hotplug, VM, and ZRAM)
     # 1) eMMC flash I/O tuning (low latency)
     write /sys/block/mmcblk0/queue/scheduler deadline
     write /sys/block/mmcblk0/queue/read_ahead_kb 256

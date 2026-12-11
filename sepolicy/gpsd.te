@@ -1,4 +1,4 @@
-# REQO v45: Stock SM-J320H Broadcom BCM47520 gpsd (/dev/ttyS3, GPS_PWR_EN, SensorManager)
+# Allow Broadcom BCM47520 gpsd access (/dev/ttyS3, GPS_PWR_EN, SensorManager)
 binder_use(gpsd)
 allow gpsd sensorservice_service:service_manager find;
 allow gpsd system_server:binder call;

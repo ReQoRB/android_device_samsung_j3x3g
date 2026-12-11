@@ -42,7 +42,7 @@ $(J3X3G_SEPOLICY_V28): $(TARGET_ROOT_OUT)/sepolicy $(J3X3G_CHECKPOLICY) $(J3X3G_
 	$(hide) python3 $(J3X3G_SEPOLICY_V28_BUILDER) $(J3X3G_CHECKPOLICY) $(J3X3G_SEPOLICY_CONF) $(J3X3G_SEPOLICY_V28_CONF) $@
 
 $(INSTALLED_BOOTIMAGE_TARGET): $(MKBOOTIMG) $(MKBOOTFS) $(MINIGZIP) $(INSTALLED_KERNEL_TARGET) $(INSTALLED_RAMDISK_TARGET) $(INSTALLED_DTIMAGE_TARGET) $(J3X3G_DHTB_SIGNER) $(J3X3G_DHTB_HEADER) $(J3X3G_SEPOLICY_V28) $(BOOTIMAGE_EXTRA_DEPS)
-	@echo -e ${CL_GRN}"----- Staging j3x3g v54 ramdisk (GPL 3.10.65 modules + native v28 enforcing sepolicy) ------"${CL_RST}
+	@echo -e ${CL_GRN}"----- Staging j3x3g ramdisk (GPL 3.10.65 modules + native v28 enforcing sepolicy) ------"${CL_RST}
 	$(hide) rm -rf $(J3X3G_STAGED_ROOT) $(J3X3G_STAGED_RAMDISK) $@.raw
 	$(hide) cp -a $(TARGET_ROOT_OUT) $(J3X3G_STAGED_ROOT)
 	$(hide) mkdir -p $(J3X3G_STAGED_ROOT)/lib/modules
@@ -57,7 +57,7 @@ $(INSTALLED_BOOTIMAGE_TARGET): $(MKBOOTIMG) $(MKBOOTFS) $(MINIGZIP) $(INSTALLED_
 	$(hide) python3 $(J3X3G_DHTB_SIGNER) $@.raw $(J3X3G_DHTB_HEADER) $@ $(BOARD_BOOTIMAGE_PARTITION_SIZE)
 	$(hide) rm -f $@.raw
 	$(hide) $(call assert-max-image-size,$@,$(BOARD_BOOTIMAGE_PARTITION_SIZE),raw)
-	@echo -e ${CL_CYN}"Made DHTB-signed v54 GPL boot image: $@"${CL_RST}
+	@echo -e ${CL_CYN}"Made DHTB-signed GPL boot image: $@"${CL_RST}
 
 $(INSTALLED_RECOVERYIMAGE_TARGET): $(J3X3G_PREBUILT_RECOVERY)
 	@echo -e ${CL_GRN}"----- Installing prebuilt DHTB TWRP recovery image ------"${CL_RST}

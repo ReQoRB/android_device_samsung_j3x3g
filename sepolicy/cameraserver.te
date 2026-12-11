@@ -1,4 +1,4 @@
-# REQO v43: SPRD camera HAL sensor.file access (including clean-wipe creation)
+# Allow SPRD camera HAL access to sensor.file
 allow cameraserver media_data_file:dir { search write add_name remove_name };
 allow cameraserver media_data_file:file { create getattr open read write unlink setattr };
 
